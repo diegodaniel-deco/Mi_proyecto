@@ -113,7 +113,7 @@ def seleccionar_opcion():
 ║   │   2. Realizar pedido ....................................... Seleccione (N. 2)         │   ║
 ║   │   3. Consultar pedido ...................................... Seleccione (N. 3)         │   ║
 ║   │   4. Consultar mesas disponibles .......................... Seleccione (N. 4)          │   ║
-║   │   5. Listar y ordenar información ......................... Seleccione (N. 5)          │   ║
+║   │   5. Listar información ................................... Seleccione (N. 5)          │   ║
 ║   │   6. Liberar mesa .......................................... Seleccione (N. 6)         │   ║         
 ║   │   7. Salir ................................................. Seleccione (N. 7)         │   ║
 ║   │                                                                                        │   ║

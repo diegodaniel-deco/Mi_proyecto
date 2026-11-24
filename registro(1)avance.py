@@ -114,7 +114,7 @@ def seleccionar_opcion():
 ║   │   3. Consultar pedido ...................................... Seleccione (N. 3)         │   ║
 ║   │   4. Consultar mesas disponibles .......................... Seleccione (N. 4)          │   ║
 ║   │   5. Listar y ordenar información ......................... Seleccione (N. 5)          │   ║
-║   │   6. Liberar mesa .......................................... Seleccione (N. 6)         │   ║
+║   │   6. Liberar mesa .......................................... Seleccione (N. 6)         │   ║         
 ║   │   7. Salir ................................................. Seleccione (N. 7)         │   ║
 ║   │                                                                                        │   ║
 ║   ╚────────────────────────────────────────────────────────────────────────────────────────╝   ║
@@ -132,7 +132,7 @@ def seleccionar_opcion():
         case 4:
             consultar_mesas()
         case 5:
-            print("Opción pendiente")
+            historial_ventas()
         case 6:
             liberar_mesa()
         case 7:
@@ -340,6 +340,37 @@ def consultar_pedido():
             break
     if encontrado == False:
         print("No se encontró el pedido.")
+def historial_ventas():
+    print("""
+╔════════════════════════════════════════════════════╗
+║               HISTORIAL DE VENTAS                  ║
+╚════════════════════════════════════════════════════╝
+""")
+    if len(restaurante._pedidos) == 0:
+        print("No existen ventas registradas.")
+        return
+    total_ventas = 0
+    for pedido in restaurante._pedidos:
+        print(f"Código del pedido: PED-{pedido._codigo:03d}")
+        print(f"Cliente: {pedido._cliente._nombre}")
+        print(f"Código del cliente: {pedido._cliente._codigo_cliente}")
+        print(f"Mesa: {pedido._mesa._numero}")
+        print("--------------------------------------")
+        total = 0
+        for plato, cantidad, subtotal in pedido._platos:
+            if isinstance(plato, Extra):
+                print(f"Extra: {plato.nombre}")
+            else:
+                print(f"Plato: {plato._nombre}")
+            print(f"Cantidad: {cantidad}")
+            print(f"Subtotal: S/ {subtotal:.2f}")
+            print("--------------------------------------")
+            total += subtotal
+        print(f"TOTAL DEL PEDIDO: S/ {total:.2f}")
+        print("======================================\n")
+        total_ventas += total
+    print(f"TOTAL DE PEDIDOS: {len(restaurante._pedidos)}")
+    print(f"TOTAL DE VENTAS: S/ {total_ventas:.2f}")
 while True:
     continuar = seleccionar_opcion()
     if continuar == False:

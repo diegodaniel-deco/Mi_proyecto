@@ -56,51 +56,7 @@ mesas = [
 ]
 clientes = []
 restaurante = Restaurante("Los Pollos Hermanos")
-def mostrar_mesas(titulo, ocupadas):
-    lista = [m for m in mesas if m._ocupada == ocupadas]
-    if len(lista) == 0:
-        if ocupadas:
-            print("\nNo hay mesas ocupadas.")
-        else:
-            print("\nNo hay mesas disponibles.")
-        return lista
-    estado = "OCUPADA" if ocupadas else "LIBRE"
-    print("\n╔" + "═" * 52 + "╗")
-    print(f"║{'LOS POLLOS HERMANOS':^52}║")
-    print(f"║{titulo:^52}║")
-    print("╠" + "═" * 52 + "╣")
-    print(f"║   {'N.°':<6}{'CAPACIDAD':<30}{'ESTADO':>10}   ║")
-    print("╠" + "═" * 52 + "╣")
-    for m in lista:
-        capacidad = f"{m._capacidad} personas"
-        print(f"║   {m._numero:<6}{capacidad:<30}{estado:>10}   ║")
-    print("╚" + "═" * 52 + "╝")
-    return lista
-def consultar_mesas():
-    mostrar_mesas("MESAS DISPONIBLES", False)
-def elegir_mesa():
-    disponibles = mostrar_mesas("MESAS DISPONIBLES", False)
-    if len(disponibles) == 0:
-        return None
-    while True:
-        numero = int(input("Seleccione el número de la mesa: "))
-        for mesa in disponibles:
-            if mesa._numero == numero:
-                return mesa
-        print("La mesa seleccionada no existe o está ocupada.")
-def liberar_mesa():
-    ocupadas = mostrar_mesas("MESAS OCUPADAS", True)
-    if len(ocupadas) == 0:
-        return
-    numero = int(input("Ingrese el número de la mesa a liberar (0 para cancelar): "))
-    if numero == 0:
-        return
-    for mesa in ocupadas:
-        if mesa._numero == numero:
-            mesa._ocupada = False
-            print(f"Mesa {numero} liberada correctamente.")
-            return
-    print("La mesa indicada no está ocupada o no existe.")
+
 def seleccionar_opcion():
     print("""
 ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
@@ -340,6 +296,52 @@ def consultar_pedido():
             break
     if encontrado == False:
         print("No se encontró el pedido.")
+
+def mostrar_mesas(titulo, ocupadas):
+    lista = [m for m in mesas if m._ocupada == ocupadas]
+    if len(lista) == 0:
+        if ocupadas:
+            print("\nNo hay mesas ocupadas.")
+        else:
+            print("\nNo hay mesas disponibles.")
+        return lista
+    estado = "OCUPADA" if ocupadas else "LIBRE"
+    print("\n╔" + "═" * 52 + "╗")
+    print(f"║{'LOS POLLOS HERMANOS':^52}║")
+    print(f"║{titulo:^52}║")
+    print("╠" + "═" * 52 + "╣")
+    print(f"║   {'N.°':<6}{'CAPACIDAD':<30}{'ESTADO':>10}   ║")
+    print("╠" + "═" * 52 + "╣")
+    for m in lista:
+        capacidad = f"{m._capacidad} personas"
+        print(f"║   {m._numero:<6}{capacidad:<30}{estado:>10}   ║")
+    print("╚" + "═" * 52 + "╝")
+    return lista
+def consultar_mesas():
+    mostrar_mesas("MESAS DISPONIBLES", False)
+def elegir_mesa():
+    disponibles = mostrar_mesas("MESAS DISPONIBLES", False)
+    if len(disponibles) == 0:
+        return None
+    while True:
+        numero = int(input("Seleccione el número de la mesa: "))
+        for mesa in disponibles:
+            if mesa._numero == numero:
+                return mesa
+        print("La mesa seleccionada no existe o está ocupada.")
+def liberar_mesa():
+    ocupadas = mostrar_mesas("MESAS OCUPADAS", True)
+    if len(ocupadas) == 0:
+        return
+    numero = int(input("Ingrese el número de la mesa a liberar (0 para cancelar): "))
+    if numero == 0:
+        return
+    for mesa in ocupadas:
+        if mesa._numero == numero:
+            mesa._ocupada = False
+            print(f"Mesa {numero} liberada correctamente.")
+            return
+    print("La mesa indicada no está ocupada o no existe.")
 def historial_ventas():
     print("""
 ╔════════════════════════════════════════════════════╗

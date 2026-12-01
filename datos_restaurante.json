@@ -1,0 +1,66 @@
+{
+    "clientes": [
+        {
+            "nombre": "alex",
+            "codigo_cliente": 1,
+            "telefono": "912106340"
+        }
+    ],
+    "mesas": [
+        {
+            "numero": 1,
+            "capacidad": 2,
+            "ocupada": false
+        },
+        {
+            "numero": 2,
+            "capacidad": 2,
+            "ocupada": false
+        },
+        {
+            "numero": 3,
+            "capacidad": 4,
+            "ocupada": false
+        },
+        {
+            "numero": 4,
+            "capacidad": 4,
+            "ocupada": false
+        },
+        {
+            "numero": 5,
+            "capacidad": 4,
+            "ocupada": false
+        },
+        {
+            "numero": 6,
+            "capacidad": 6,
+            "ocupada": false
+        },
+        {
+            "numero": 7,
+            "capacidad": 6,
+            "ocupada": false
+        },
+        {
+            "numero": 8,
+            "capacidad": 8,
+            "ocupada": false
+        }
+    ],
+    "pedidos": [
+        {
+            "codigo": 1,
+            "codigo_cliente": 1,
+            "numero_mesa": 1,
+            "items": [
+                {
+                    "tipo": "plato",
+                    "nombre": "1 Pollo a la brasa",
+                    "cantidad": 1,
+                    "subtotal": 60
+                }
+            ]
+        }
+    ]
+}
